@@ -1,0 +1,42 @@
+name: Publicar en Webempresa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-webempresa
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir la web por FTP
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Faltan los secretos FTP_USER y FTP_PASSWORD"
+            exit 1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          mkdir site && cp -r index.html assets site/
+
+          CONECTAR="set cmd:fail-exit true; set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 3; set net:timeout 30; open --env-password -u '$FTP_USER' cp7084.webempresa.eu"
+
+          # La cuenta FTP tiene que estar limitada a la carpeta de esta web.
+          RAIZ=$(lftp -c "$CONECTAR; cls -1")
+          if echo "$RAIZ" | grep -qE '^public_html/?$'; then
+            echo "::error::La cuenta FTP ve todo el hosting. Usa una cuenta limitada a public_html/cityescaldes.ad"
+            exit 1
+          fi
+
+          # Sube y sustituye archivos; no borra nada del servidor.
+          lftp -c "$CONECTAR; mirror -R --verbose site/ ."
