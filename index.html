@@ -186,16 +186,22 @@
   .form-status.err{color:#E8266F}
 
   /* PATROCINADORS */
-  .sponsors{background:linear-gradient(90deg,#4FC3E8,#EFF6F3);padding:56px 0;color:#000}
-  .sponsors-kicker{margin:0 0 8px;font-size:15px}
-  .sponsors h2{font-size:clamp(32px,5vw,48px);text-align:center;text-transform:uppercase;margin-bottom:36px}
-  .sponsor-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#C3CDD5;border:1px solid #C3CDD5}
-  .sponsor-grid li{background:#F3F7FE}
-  .sponsor-grid img{width:100%;height:100%;aspect-ratio:1;object-fit:contain}
-  .sponsor-grid li:nth-child(1){background:#2A2D32}
-  .sponsor-grid li:nth-child(3){background:#0F213C}
-  .sponsor-grid li:nth-child(4){background:#CBC1BA}
-  @media (max-width:760px){.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .sponsors{position:relative;overflow:hidden;background:radial-gradient(70% 55% at 50% 0%,rgba(79,195,232,.22),transparent 70%),var(--navy);padding:88px 0 96px;color:#F5F8FA;scroll-margin-top:74px}
+  .sponsors-head{text-align:center;padding:0 24px;margin-bottom:48px}
+  .sponsors-kicker{margin:0 0 12px;color:var(--cyan)}
+  .sponsors h2{font-size:clamp(40px,6vw,80px);line-height:1;text-transform:uppercase}
+  .sponsors h2 span{color:var(--cyan)}
+  .sponsors-head::after{content:"";display:block;width:72px;height:4px;margin:24px auto 0;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+  .sponsor-grid{list-style:none;margin:0;padding:0 clamp(16px,3vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,24px)}
+  .sponsor-grid li{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease}
+  .sponsor-grid li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--cyan),var(--magenta));transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  .sponsor-grid li:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(79,195,232,.3)}
+  .sponsor-grid li:hover::after{transform:scaleX(1)}
+  .sponsor-grid img{width:74%;height:70%;object-fit:contain}
+  .sponsors-cta{text-align:center;margin-top:52px;padding:0 24px}
+  .sponsors-cta p{margin:0 0 18px;color:#C7D6E3;font-size:17px}
+  @media (max-width:760px){.sponsors{padding:64px 0}.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsor-grid img{width:80%;height:74%}}
+  @media (prefers-reduced-motion:reduce){.sponsor-grid li,.sponsor-grid li::after{transition:none}}
 
   /* BANDA ANIMADA */
   .ticker{background:#fff;color:#E22A12;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:600;font-size:20px}
@@ -390,19 +396,23 @@
 
 <!-- PATROCINADORS -->
 <section class="sponsors" id="patrocinadors">
-  <div class="wrap">
-    <p class="sponsors-kicker">Els Nostres Patrocinadors</p>
-    <h2 class="display">Construint el futur</h2>
-    <ul class="sponsor-grid">
-      <li><img src="assets/sponsor-rebostdelnord.png" alt="El Rebost del Nord" width="293" height="287" loading="lazy"></li>
-      <li><img src="assets/sponsor-bit24.png" alt="bit24" width="293" height="287" loading="lazy"></li>
-      <li><img src="assets/sponsor-tecweb.png" alt="Tec Web Outsourcing" width="293" height="287" loading="lazy"></li>
-      <li><img src="assets/sponsor-alteia.png" alt="Alteia Consulting" width="293" height="287" loading="lazy"></li>
-      <li><img src="assets/sponsor-sideco.png" alt="Sideco Constructora" width="293" height="286" loading="lazy"></li>
-      <li><img src="assets/sponsor-llosats.png" alt="Llosats d'Envalira" width="293" height="286" loading="lazy"></li>
-      <li><img src="assets/sponsor-zona.png" alt="Zona Assegurances" width="293" height="286" loading="lazy"></li>
-      <li><img src="assets/sponsor-art.png" alt="Art i Decoració s.l." width="293" height="286" loading="lazy"></li>
-    </ul>
+  <div class="sponsors-head">
+    <p class="sponsors-kicker eyebrow">Els nostres patrocinadors</p>
+    <h2 class="display">Construint el <span>futur</span></h2>
+  </div>
+  <ul class="sponsor-grid">
+    <li style="background:#2A2E33"><img src="assets/sponsor-rebostdelnord.png?v=2" alt="El Rebost del Nord" width="225" height="210" loading="lazy"></li>
+    <li><img src="assets/sponsor-bit24.png?v=2" alt="bit24" width="228" height="108" loading="lazy"></li>
+    <li style="background:#0C223C"><img src="assets/sponsor-tecweb.png?v=2" alt="Tec Web Outsourcing" width="293" height="287" loading="lazy"></li>
+    <li style="background:#CBC1BA"><img src="assets/sponsor-alteia.png?v=2" alt="Alteia Consulting" width="232" height="75" loading="lazy"></li>
+    <li><img src="assets/sponsor-sideco.png?v=2" alt="Sideco Constructora" width="258" height="106" loading="lazy"></li>
+    <li><img src="assets/sponsor-llosats.png?v=2" alt="Llosats d'Envalira" width="255" height="180" loading="lazy"></li>
+    <li><img src="assets/sponsor-zona.png?v=2" alt="Zona Assegurances" width="253" height="274" loading="lazy"></li>
+    <li><img src="assets/sponsor-art.png?v=2" alt="Art i Decoració s.l." width="271" height="88" loading="lazy"></li>
+  </ul>
+  <div class="sponsors-cta">
+    <p>Vols formar part del projecte?</p>
+    <a class="btn btn-primary" href="mailto:cityescaldes@andorra.ad?subject=Patrocini">Fes-te patrocinador</a>
   </div>
 </section>
 
