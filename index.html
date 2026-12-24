@@ -212,19 +212,16 @@
   @media (prefers-reduced-motion:reduce){.sponsor-grid li,.sponsor-grid li::after{transition:none}}
 
   /* OFERTA EL REBOST DEL NORD */
-  .offer{display:block;position:relative;overflow:hidden;background:linear-gradient(100deg,#E30B43,#B8062F);color:#fff;padding:26px 0}
-  .offer::before,.offer::after{content:"";position:absolute;top:-60%;width:220px;height:220%;background:rgba(255,255,255,.08);transform:rotate(22deg)}
-  .offer::before{left:12%}
-  .offer::after{right:8%}
-  .offer-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px 44px;text-align:center}
-  .offer-logo{width:172px;height:172px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 10px 26px rgba(0,0,0,.3)}
-  .offer-title{font-size:clamp(34px,4.6vw,58px);line-height:1;text-transform:uppercase}
-  .offer-sub{display:block;margin-bottom:8px;font-size:clamp(17px,1.6vw,22px);font-weight:600}
-  .offer-code{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-  .offer-code strong{border:2px dashed #fff;border-radius:10px;padding:8px 18px;font-family:'Anton',sans-serif;font-weight:400;font-size:28px;letter-spacing:.08em;text-transform:none;background:rgba(0,0,0,.18)}
-  .offer-btn{background:#fff;color:#B8062F;font-weight:700;padding:15px 28px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
-  .offer:hover .offer-btn{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
-  @media (max-width:760px){.offer{padding:32px 0}.offer-inner{flex-direction:column}}
+  .offer{display:block;background:#fff;color:#0B1F33;padding:10px 0;border-top:5px solid #E30B43;border-bottom:5px solid #E30B43}
+  .offer-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 32px;text-align:center}
+  .offer-logo{width:auto;height:96px}
+  .offer-title{font-size:clamp(28px,3.2vw,42px);line-height:1.05;text-transform:uppercase;color:#C8093A}
+  .offer-sub{display:block;font-size:clamp(14px,1.3vw,17px);font-weight:600}
+  .offer-code{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .offer-code strong{border:2px dashed #C8093A;color:#C8093A;border-radius:8px;padding:3px 14px;font-family:'Anton',sans-serif;font-weight:400;font-size:24px;letter-spacing:.08em;text-transform:none}
+  .offer-btn{background:#C8093A;color:#fff;font-weight:700;padding:11px 22px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
+  .offer:hover .offer-btn{transform:translateY(-2px);box-shadow:0 8px 18px rgba(200,9,58,.35)}
+  @media (max-width:760px){.offer-inner{gap:10px 16px}.offer-logo{height:78px}.offer-inner>div:not(.offer-code){flex:1;min-width:200px}}
   @media (prefers-reduced-motion:reduce){.offer-btn{transition:none}}
 
   /* FOOTER */
@@ -446,7 +443,7 @@
 <!-- OFERTA EL REBOST DEL NORD — per canviar l'oferta, edita el descompte i el codi -->
 <a class="offer" href="https://www.elrebostdelnord.com" target="_blank" rel="noopener">
   <div class="wrap offer-inner">
-    <img class="offer-logo" src="assets/logo-rebost-cercle.png" alt="" width="800" height="800" loading="lazy">
+    <img class="offer-logo" src="assets/logo-rebost.png" alt="" width="834" height="900" loading="lazy">
     <div>
       <span class="offer-sub">La carnisseria a casa teva - <span style="white-space:nowrap">El Rebost del Nord.com</span></span>
       <div class="offer-title display">15% de descompte</div>
