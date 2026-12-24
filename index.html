@@ -211,14 +211,21 @@
   @media (max-width:760px){.sponsors{padding:64px 0}.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsor-grid img{width:80%;height:74%}}
   @media (prefers-reduced-motion:reduce){.sponsor-grid li,.sponsor-grid li::after{transition:none}}
 
-  /* BANDA ANIMADA */
-  .ticker{background:#fff;color:#E22A12;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:600;font-size:20px}
-  .ticker-track{display:flex;width:max-content;animation:ticker 30s linear infinite}
-  .ticker:hover .ticker-track{animation-play-state:paused}
-  .ticker-group{display:flex}
-  .ticker-group span{padding-right:28px}
-  @keyframes ticker{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+  /* OFERTA EL REBOST DEL NORD */
+  .offer{display:block;position:relative;overflow:hidden;background:linear-gradient(100deg,#E30B43,#B8062F);color:#fff;padding:26px 0}
+  .offer::before,.offer::after{content:"";position:absolute;top:-60%;width:220px;height:220%;background:rgba(255,255,255,.08);transform:rotate(22deg)}
+  .offer::before{left:12%}
+  .offer::after{right:8%}
+  .offer-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px 44px;text-align:center}
+  .offer-logo{width:172px;height:172px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 10px 26px rgba(0,0,0,.3)}
+  .offer-title{font-size:clamp(34px,4.6vw,58px);line-height:1;text-transform:uppercase}
+  .offer-sub{display:block;margin-bottom:8px;font-size:clamp(17px,1.6vw,22px);font-weight:600}
+  .offer-code{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .offer-code strong{border:2px dashed #fff;border-radius:10px;padding:8px 18px;font-family:'Anton',sans-serif;font-weight:400;font-size:28px;letter-spacing:.08em;text-transform:none;background:rgba(0,0,0,.18)}
+  .offer-btn{background:#fff;color:#B8062F;font-weight:700;padding:15px 28px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
+  .offer:hover .offer-btn{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  @media (max-width:760px){.offer{padding:32px 0}.offer-inner{flex-direction:column}}
+  @media (prefers-reduced-motion:reduce){.offer-btn{transition:none}}
 
   /* FOOTER */
   footer{background:#081525;padding:48px 0 28px}
@@ -421,7 +428,7 @@
     <h2 class="display">Construint el <span>futur</span></h2>
   </div>
   <ul class="sponsor-grid">
-    <li style="background:#2A2E33"><a class="sponsor-link" href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" aria-label="El Rebost del Nord (s\'obre en una finestra nova)"><img src="assets/sponsor-rebostdelnord.png?v=2" alt="El Rebost del Nord" width="225" height="210" loading="lazy"></a></li>
+    <li style="background:#2A2E33"><a class="sponsor-link" href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" aria-label="El Rebost del Nord.com (s\'obre en una finestra nova)"><img src="assets/sponsor-rebostdelnord.png?v=2" alt="El Rebost del Nord.com" width="225" height="210" loading="lazy"></a></li>
     <li><img src="assets/sponsor-bit24.png?v=2" alt="bit24" width="228" height="108" loading="lazy"></li>
     <li style="background:#0C223C"><img src="assets/sponsor-tecweb.png?v=2" alt="Tec Web Outsourcing" width="293" height="287" loading="lazy"></li>
     <li style="background:#CBC1BA"><img src="assets/sponsor-alteia.png?v=2" alt="Alteia Consulting" width="232" height="75" loading="lazy"></li>
@@ -436,15 +443,19 @@
   </div>
 </section>
 
-<!-- BANDA ANIMADA — per canviar l'oferta, edita el text dels dos grups -->
-<div class="ticker">
-  <div class="ticker-track">
-    <div class="ticker-group"><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener">15% Descompte, codi "city" - El Rebost del nord.</a></span><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span></div>
-    <div class="ticker-group" aria-hidden="true"><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span><span><a href="https://www.elrebostdelnord.com" target="_blank" rel="noopener" tabindex="-1">15% Descompte, codi "city" - El Rebost del nord.</a></span></div>
+<!-- OFERTA EL REBOST DEL NORD — per canviar l'oferta, edita el descompte i el codi -->
+<a class="offer" href="https://www.elrebostdelnord.com" target="_blank" rel="noopener">
+  <div class="wrap offer-inner">
+    <img class="offer-logo" src="assets/logo-rebost-cercle.png" alt="" width="800" height="800" loading="lazy">
+    <div>
+      <span class="offer-sub">La carnisseria a casa teva - <span style="white-space:nowrap">El Rebost del Nord.com</span></span>
+      <div class="offer-title display">15% de descompte</div>
+    </div>
+    <div class="offer-code">Codi <strong>city</strong></div>
+    <span class="offer-btn">Comprar ara →</span>
   </div>
-</div>
+</a>
 
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="footer-top">
